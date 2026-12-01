@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portfolio of David McConnell, a UX and product design student at CU Boulder.">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<title>David McConnell Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one dark canvas, one icy-blue accent. Every case study uses the same
+   skeleton (summary → problem → research → design → iteration → outcome) with a
+   sticky contents rail on wide screens, so a recruiter can skim it in a minute. */
+:root {
+  color-scheme: dark;
+  --bg: #0E0F12;
+  --surface: #16181D;
+  --raise: #1E2128;
+  --line: #2A2E36;
+  --fg: #EDEEF0;
+  --muted: #9AA0AA;
+  --accent: #8CC4F2;
+  --accent-soft: rgba(140, 196, 242, 0.12);
+
+  --sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --wide: 1120px;
+  --text: 640px;
+  --gutter: 24px;
+  --nav-h: 72px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 16px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 11; background: var(--bg); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+p { margin: 0; }
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wide) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+.label {
+  font-size: 12px !important;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.label--accent { color: var(--accent); }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: rgba(14, 15, 18, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: var(--nav-h); }
+.nav__logo { display: flex; align-items: center; gap: 12px; text-decoration: none; flex: none; }
+.nav__logo img { height: 46px; width: auto; filter: invert(1); }
+.nav__logo span { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+.nav__links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+.nav__links a {
+  font-size: 15px; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap;
+  padding: 6px 0; border-bottom: 2px solid transparent;
+}
+.nav__links a:hover { color: var(--fg); }
+.nav__links a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent); }
+
+/* ---------- Home ---------- */
+.hero { padding-block: 104px 88px; display: grid; gap: 24px; }
+.hero h1 { font-size: clamp(44px, 7vw, 80px); letter-spacing: -0.04em; font-weight: 700; }
+.hero__lede { font-size: clamp(19px, 2.2vw, 24px); line-height: 1.45; color: var(--muted); max-width: 720px; }
+.hero__lede strong { color: var(--fg); font-weight: 500; }
+.pill {
+  display: inline-flex; align-items: center; gap: 10px; justify-self: start;
+  font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+.section-title { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 40px; }
+
+.work { display: grid; gap: 72px; margin-bottom: 128px; }
+.card { display: grid; gap: 28px; text-decoration: none; align-items: center; }
+.card__media {
+  aspect-ratio: 16 / 10; max-width: 100%; overflow: hidden; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--line);
+}
+.card__media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .5s ease; }
+.card:hover .card__media img { transform: scale(1.025); }
+.card__media--phones { display: flex; justify-content: center; gap: 4%; padding: 7% 6% 0; }
+.card__media.card__media--phones img { flex: none; width: 29%; height: auto; aspect-ratio: 724 / 1216; object-fit: fill; border-radius: 6px 6px 0 0; }
+.card__body { display: grid; gap: 14px; min-width: 0; }
+.card__body h3 { font-size: clamp(26px, 3vw, 34px); }
+.card__body > p:not(.label) { color: var(--muted); font-size: 17px; }
+.card__facts { display: grid; gap: 0; margin: 8px 0 0; font-size: 15px; }
+.card__facts div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.card__facts dt { color: var(--muted); }
+.card__facts dd { margin: 0; }
+.card__cta { font-weight: 600; color: var(--accent); font-size: 15px; }
+.card:hover .card__cta { text-decoration: underline; text-underline-offset: 4px; }
+
+.about { display: grid; gap: 40px; margin-bottom: 120px; }
+.about__text { display: grid; gap: 18px; max-width: var(--text); }
+.about__text h2 { font-size: clamp(30px, 3.6vw, 40px); }
+.about__text p { color: var(--muted); }
+.about__text p strong { color: var(--fg); font-weight: 500; }
+.facts { margin: 0; display: grid; align-content: start; font-size: 15px; }
+.facts div { padding: 14px 0; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+.facts dt { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0; }
+
+/* ---------- Case study ---------- */
+.case-head { padding-block: 56px 40px; display: grid; gap: 18px; }
+.back { font-size: 14px; color: var(--muted); text-decoration: none; justify-self: start; }
+.back:hover { color: var(--fg); }
+.case-head h1 { font-size: clamp(38px, 6vw, 64px); letter-spacing: -0.035em; }
+.case-head__sub { font-size: clamp(19px, 2.2vw, 23px); line-height: 1.45; color: var(--muted); max-width: 760px; }
+
+.meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0 0 32px; padding-block: 20px; border-block: 1px solid var(--line); font-size: 15px; line-height: 1.45; }
+.meta dt { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.meta dd { margin: 0; }
+
+.tldr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 56px; }
+.tldr > div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px; display: grid; gap: 10px; align-content: start; }
+.tldr p:not(.label) { font-size: 16px; line-height: 1.5; }
+.tldr .tldr__result { background: var(--accent-soft); border-color: transparent; }
+
+.case-grid { display: grid; gap: 64px; margin-top: 72px; }
+.toc { display: none; }
+
+.case-body { min-width: 0; }
+.case-section { padding-top: 88px; display: grid; gap: 22px; }
+.case-section:first-child { padding-top: 0; }
+.case-section > .text, .case-section .text { max-width: var(--text); display: grid; gap: 16px; }
+.case-section h2 { font-size: clamp(28px, 3.4vw, 38px); }
+.case-section h3 { font-size: 20px; letter-spacing: -0.01em; }
+.case-section p:not(.label) { color: #C9CDD3; }
+
+figure { margin: 12px 0; display: grid; gap: 12px; }
+figure img { width: 100%; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
+figcaption { font-size: 14px; line-height: 1.45; color: var(--muted); max-width: var(--text); }
+
+.callout {
+  font-size: clamp(21px, 2.4vw, 26px); line-height: 1.35; font-weight: 500; letter-spacing: -0.015em;
+  color: var(--fg) !important; max-width: 760px; padding: 4px 0 4px 22px; border-left: 3px solid var(--accent);
+}
+
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cards > div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px; display: grid; gap: 8px; align-content: start; }
+.cards h3 { font-size: 17px; }
+.cards p { font-size: 15px; line-height: 1.5; color: var(--muted) !important; }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px; display: grid; gap: 10px; align-content: start; }
+.stat b { font-size: clamp(36px, 4.2vw, 48px); letter-spacing: -0.04em; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+.changes { display: grid; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.changes > div { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding: 18px 22px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
+.changes > div:first-child { border-top: 0; background: var(--surface); }
+.changes > div:first-child span { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.changes b { font-weight: 600; }
+.changes .before { color: var(--muted); }
+.changes .after { color: var(--fg); }
+.changes .after::before { content: "→ "; color: var(--accent); }
+
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.phones > div { display: grid; gap: 10px; }
+.phones img { border-radius: 6px; border: 0; }
+.phones span { font-size: 14px; color: var(--muted); text-align: center; }
+
+.palette { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; font-size: 13px; }
+.chip i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(255,255,255,.15); }
+.chip code { font-family: ui-monospace, Menlo, monospace; color: var(--muted); font-size: 12px; }
+
+ul.list { margin: 0; padding-left: 1.2em; display: grid; gap: 10px; color: #C9CDD3; }
+ul.list strong { color: var(--fg); font-weight: 600; }
+
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.timeline li { padding-top: 14px; border-top: 2px solid var(--line); font-size: 14px; color: var(--muted); line-height: 1.45; display: grid; gap: 6px; align-content: start; }
+.timeline li:first-child { border-top-color: var(--accent); }
+.timeline b { color: var(--fg); font-size: 15px; font-weight: 600; }
+
+.next {
+  display: grid; gap: 6px; margin-top: 120px; padding: 32px; text-decoration: none;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+}
+.next strong { font-size: clamp(26px, 3.6vw, 40px); letter-spacing: -0.03em; }
+.next:hover strong { color: var(--accent); }
+
+main { padding-bottom: 40px; }
+.footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-size: 14px; color: var(--muted); margin-top: 80px; }
+
+/* ---------- Hero actions ---------- */
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 22px; border-radius: 999px;
+  font: 600 15px/1 var(--sans); text-decoration: none; cursor: pointer;
+  border: 1px solid transparent; transition: background .2s, border-color .2s, color .2s;
+}
+.btn--primary { background: var(--accent); color: var(--bg); }
+.btn--primary:hover { background: var(--fg); }
+.btn--ghost { border-color: var(--line); color: var(--fg); background: transparent; }
+.btn--ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- Contact ---------- */
+.contact { margin-top: 12px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; display: grid; gap: 16px; }
+.contact h3 { font-size: 20px; }
+.contact > p { color: var(--muted) !important; font-size: 15px; }
+.contact__email { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.contact__email code { font-family: var(--sans); font-size: 17px; font-weight: 500; color: var(--fg); user-select: all; overflow-wrap: anywhere; }
+.copy { min-height: 34px; padding: 0 14px; font-size: 13px; }
+.contact__links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+.footer__links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.footer a { color: var(--muted); text-decoration: none; overflow-wrap: anywhere; }
+.footer a:hover { color: var(--accent); }
+
+/* ---------- Stat titles ---------- */
+.stat strong { font-size: 15px; font-weight: 600; color: var(--fg); line-height: 1.3; }
+
+/* ---------- Enlargeable images ---------- */
+figure.zoomable img { cursor: zoom-in; }
+figure.zoomable figcaption::after { content: " · Click image to enlarge"; color: var(--accent); }
+@media (hover: none) { figure.zoomable figcaption::after { content: " · Tap image to enlarge"; } }
+.lightbox {
+  position: fixed; inset: 0; z-index: 50; background: rgba(8, 9, 11, 0.96);
+  display: grid; grid-template-rows: auto minmax(0, 1fr);
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+.lightbox[hidden] { display: none; }
+.lightbox__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.lightbox__bar p { font-size: 14px; color: var(--muted); min-width: 0; }
+.lightbox__scroll { overflow: auto; padding: 16px; overscroll-behavior: contain; }
+.lightbox__scroll img { display: block; margin: 0 auto; max-width: none; width: min(1800px, max(calc(100vw - 32px), 1100px)); border-radius: 6px; }
+.lightbox__hint { font-size: 13px; color: var(--muted); text-align: center; padding: 0 16px 12px; }
+@media (min-width: 1132px) { .lightbox__hint { display: none; } }
+
+/* ---------- Narrow phones: keep the nav on one line ---------- */
+@media (max-width: 420px) {
+  .nav__links { gap: 12px; }
+  .nav__links a { font-size: 13px; }
+  .nav__logo img { height: 34px; }
+  .hero h1 { font-size: 40px; }
+  .case-head h1 { font-size: 34px; }
+  .btn { flex: 1 1 auto; }
+}
+@media (max-width: 350px) {
+  .nav__links { gap: 12px; }
+  .nav__long { display: none; }
+}
+
+/* ---------- Wide screens ---------- */
+@media (min-width: 900px) {
+  .card { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; }
+  .card:nth-child(even) .card__media { order: 2; }
+  .about { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 80px; }
+}
+@media (min-width: 1100px) {
+  .case-grid { grid-template-columns: 170px minmax(0, 1fr); gap: 72px; }
+  .toc { display: grid; gap: 4px; align-self: start; position: sticky; top: calc(var(--nav-h) + 32px); }
+  .toc .label { margin-bottom: 10px; }
+  .toc a { font-size: 14px; color: var(--muted); text-decoration: none; padding: 6px 0 6px 14px; border-left: 2px solid var(--line); }
+  .toc a:hover { color: var(--fg); }
+  .toc a.is-active { color: var(--fg); border-left-color: var(--accent); }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 799px) {
+  :root { --gutter: 16px; --nav-h: 64px; }
+  body { font-size: 16px; }
+  .nav__logo img { height: 40px; }
+  .nav__logo span { display: none; }
+  .nav__links { gap: 16px; }
+  .nav__links a { font-size: 14px; }
+  .hero { padding-block: 64px 56px; }
+  .work { gap: 56px; margin-bottom: 88px; }
+  .card__facts div { grid-template-columns: 80px 1fr; }
+  .case-head { padding-block: 32px 28px; }
+  .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+  .tldr, .cards { grid-template-columns: minmax(0, 1fr); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat { padding: 18px; }
+  .case-section { padding-top: 64px; }
+  .changes > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 16px; }
+  .changes > div:first-child { display: none; }
+  .changes b { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .phones { padding: 14px; gap: 8px; }
+  .phones span { font-size: 12px; }
+  .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .next { margin-top: 80px; padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card__media img { transition: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+<style>[hidden] { display: none !important; }</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav__inner">
+    <a class="nav__logo" href="#home" aria-label="David McConnell, home"><img src="assets/img/logo.png" alt=""><span>David McConnell</span></a>
+    <ul class="nav__links">
+      <li><a href="#cu-there" data-view="cu-there">CU There!</a></li>
+      <li><a href="#cmzoo-redesign" data-view="cmzoo-redesign">Zoo<span class="nav__long"> Redesign</span></a></li>
+      <li><a href="#about" data-view="about">About</a></li>
+      <li><a href="#contact" data-view="contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ======================= HOME ======================= -->
+<main data-view="home">
+  <header class="wrap hero">
+    <p class="label label--accent">UX &amp; product design · CU Boulder</p>
+    <h1>David McConnell</h1>
+    <p class="hero__lede"><strong>I design simple, tested user flows, and I can build them in React.</strong></p>
+    <p class="pill">Graduating May 2027 · Open to full-time roles</p>
+    <div class="cta-row">
+      <a class="btn btn--primary" href="#work">View my work</a>
+      <a class="btn btn--ghost" href="#contact">Get in touch</a>
+    </div>
+  </header>
+
+  <section class="wrap" id="work-section" aria-labelledby="work-title">
+    <div class="section-title"><h2 class="label" id="work-title">Projects</h2></div>
+    <div class="work">
+      <a class="card" href="#cu-there">
+        <div class="card__media card__media--phones" aria-hidden="true">
+          <img src="assets/img/cu-there/wireframe-find-a-ride.png" alt="">
+          <img src="assets/img/cu-there/wireframe-trip-detail.png" alt="">
+          <img src="assets/img/cu-there/wireframe-post-a-trip.png" alt="">
+        </div>
+        <div class="card__body">
+          <p class="label">Capstone · In progress</p>
+          <h3>CU There!</h3>
+          <p>A carpool app my partner and I are building to help CU Boulder students get to the mountains and split the cost of gas.</p>
+          <dl class="card__facts">
+            <div><dt>Role</dt><dd>UX/UI design and frontend (team of 2)</dd></div>
+            <div><dt>Early signal</dt><dd>71% of 28 surveyed students said they were likely to use it</dd></div>
+          </dl>
+          <span class="card__cta">View project →</span>
+        </div>
+      </a>
+
+      <a class="card" href="#cmzoo-redesign">
+        <div class="card__media">
+          <img src="assets/img/cmzoo/hifi-screens.jpg" alt="" loading="lazy" style="object-position:left center">
+        </div>
+        <div class="card__body">
+          <p class="label">UX Design 1 · 14 weeks</p>
+          <h3>Cheyenne Mountain Zoo Redesign</h3>
+          <p>A redesign of the zoo's ticket purchasing process for my UX Design 1 course, focused on making checkout simpler and clearer.</p>
+          <dl class="card__facts">
+            <div><dt>Role</dt><dd>Solo project</dd></div>
+            <div><dt>Result</dt><dd>Both issues found in prototype testing were fixed, and neither came up again in the final round</dd></div>
+          </dl>
+          <span class="card__cta">View project →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap" id="about-section" aria-labelledby="about-title">
+    <div class="section-title"><h2 class="label">About</h2></div>
+    <div class="about">
+      <div class="about__text">
+        <h2 id="about-title">Hi, I'm David.</h2>
+        <p><strong>I'm a Creative Technology &amp; Design student at CU Boulder, graduating in May 2027.</strong> I was drawn to UX because I enjoy turning ideas into things people can use. My favorite part of the process is watching people interact with a design and figuring out how to make it easier.</p>
+        <p>Outside of school, I've been snowboarding for five years, which is where the idea for CU There! came from. I also founded <strong>Oraclo</strong>, an AI-powered fashion platform that secured $30,000 in funding. That experience taught me a lot about understanding what users need.</p>
+        <p>After graduation, I'm looking for a full-time role in product design, UX design or UX research.</p>
+        <div class="contact" id="contact">
+          <h3>Get in touch</h3>
+          <p>I'm graduating in May 2027 and open to full-time roles. The best way to reach me is email.</p>
+          <div class="contact__email">
+            <code id="email-text">damcconnell0@gmail.com</code>
+            <button class="btn btn--ghost copy" type="button" id="copy-email">Copy email</button>
+          </div>
+          <div class="contact__links">
+            <a class="btn btn--primary" href="mailto:damcconnell0@gmail.com">Email me</a>
+            <a class="btn btn--ghost" href="https://www.linkedin.com/in/davidmcconnellctd/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Studying</dt><dd>Creative Technology &amp; Design, CU Boulder</dd></div>
+        <div><dt>Graduating</dt><dd>May 2027</dd></div>
+        <div><dt>Skills</dt><dd>Usability testing, surveys, affinity mapping, wireframing, prototyping, visual design, frontend (HTML, CSS, JavaScript, React)</dd></div>
+        <div><dt>Tools</dt><dd>Figma, VS Code, Firebase</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<!-- ======================= CU THERE! ======================= -->
+<main data-view="cu-there" hidden>
+  <div class="wrap">
+    <header class="case-head">
+      <a class="back" href="#home">← All projects</a>
+      <p class="label label--accent">Capstone · In progress</p>
+      <h1>CU There!</h1>
+      <p class="case-head__sub">A student-only carpool app that helps CU Boulder students get to the mountains and split the cost of gas.</p>
+    </header>
+
+    <dl class="meta">
+      <div><dt>My role</dt><dd>UX/UI design and frontend</dd></div>
+      <div><dt>Team</dt><dd>Me and Claudia Verdeja (backend and accessibility)</dd></div>
+      <div><dt>Timeline</dt><dd>Fall 2026 to spring 2027</dd></div>
+      <div><dt>Methods</dt><dd>Survey, competitive research, lo-fi wireframes</dd></div>
+    </dl>
+
+    <div class="tldr">
+      <div><p class="label">Problem</p><p>Many CU students want to ski or snowboard on weekends but don't have a car, so they rely on group chats to find rides.</p></div>
+      <div><p class="label">What I did</p><p>My partner and I surveyed 28 students and researched similar apps. I designed our first 8 lo-fi screens and the color palette, and I'm leading the frontend.</p></div>
+      <div class="tldr__result"><p class="label label--accent">So far</p><p>71% of surveyed students said they were likely to use the app, and 20 of the 21 students with a car (95%) said they would offer rides in exchange for gas money.</p></div>
+    </div>
+
+    <figure class="phones">
+      <div><img src="assets/img/cu-there/wireframe-find-a-ride.png" width="724" height="1216" alt="Find a Ride screen: search by origin, mountain, date and return time, with resort chips and a Winter Park trip card priced at $18."><span>Find a ride</span></div>
+      <div><img src="assets/img/cu-there/wireframe-trip-detail.png" width="724" height="1216" alt="Trip Detail screen: route, driver, traction law check, an automatically calculated $18.40 gas price and a Request to Join button."><span>Trip detail</span></div>
+      <div><img src="assets/img/cu-there/wireframe-post-a-trip.png" width="724" height="1216" alt="Post a Trip screen: resort, date, depart and return times, pickup, seats, gear space and a locked gas price."><span>Post a trip</span></div>
+    </figure>
+
+    <div class="case-grid">
+      <nav class="toc" aria-label="On this page">
+        <p class="label">On this page</p>
+        <a href="#cu-problem">Problem</a>
+        <a href="#cu-research">Research</a>
+        <a href="#cu-design">Design</a>
+        <a href="#cu-trust">Safety and legal</a>
+        <a href="#cu-next">What's next</a>
+      </nav>
+
+      <div class="case-body">
+        <section class="case-section" id="cu-problem">
+          <p class="label">Problem</p>
+          <h2>Getting to the mountains without a car</h2>
+          <div class="text"><p>Ski season lines up closely with the school year, and many CU students want to go up every weekend. However, a lot of them don't have a car in Boulder. Even as someone with a car, I'd rather not drive I-70 alone every weekend, and I'd welcome riders who help cover gas.</p></div>
+          <div class="cards">
+            <div><h3>No car</h3><p>Many students want to go but don't have a way to get there.</p></div>
+            <div><h3>Disorganized group chats</h3><p>Rides are planned over texts and Snapchat, often without a clear cost or return time.</p></div>
+            <div><h3>Limited bus options</h3><p>The bus only serves certain resorts on a fixed schedule, and it's expensive.</p></div>
+          </div>
+        </section>
+
+        <section class="case-section" id="cu-research">
+          <p class="label">Research</p>
+          <h2>Checking if students would use it</h2>
+          <div class="text"><p>Before designing anything, Claudia and I wanted to confirm that students would use the app. We surveyed members of the CU Freeride club about how they get to the mountains, whether they would carpool, and what concerns they would have. We received 28 responses.</p></div>
+          <div class="stats">
+            <div class="stat"><b>71%</b><strong>Would use the app</strong><span>20 of 28 students were somewhat or very likely to use CU There!</span></div>
+            <div class="stat"><b>95%</b><strong>Drivers would share seats</strong><span>20 of the 21 students with access to a car would offer rides for gas money</span></div>
+            <div class="stat"><b>71%</b><strong>Want to split costs</strong><span>20 of 28 ranked splitting gas costs as a top-3 feature</span></div>
+            <div class="stat"><b>25%</b><strong>Lack reliable car access</strong><span>7 of 28 have limited or no access to a car</span></div>
+          </div>
+          <div class="text">
+            <h3>Similar apps</h3>
+            <p>We also researched existing apps. TreadShare is a carpool app for ski trips, but it's open to anyone, so there is little built-in trust between riders and drivers. Poparide lets drivers post trips and riders request seats, and it verifies students, so much of our flow is based on it. RTD's Ski-n-Ride bus shows that students will pay to get to the mountains, but it only serves Eldora on a fixed schedule.</p>
+            <p>None of these are built specifically for CU students, which is the gap we're aiming to fill.</p>
+          </div>
+        </section>
+
+        <section class="case-section" id="cu-design">
+          <p class="label">Design</p>
+          <h2>Our first prototype</h2>
+          <div class="text"><p>I created 8 lo-fi wireframes covering the main flow, from signing up with a CU email to posting a trip. While designing them, we made a few key decisions:</p></div>
+          <div class="cards">
+            <div><h3>Start with the main flows</h3><p>Finding a ride, requesting a seat and posting a trip come before any additional features.</p></div>
+            <div><h3>Show the price before you request</h3><p>The app calculates the gas price per seat automatically, so riders know the cost up front and drivers can't overcharge.</p></div>
+            <div><h3>Filter by return time</h3><p>Knowing when they'll get back matters to riders, so they can search by it, and drivers set it when they post a trip.</p></div>
+          </div>
+          <div class="text">
+            <h3>Colors</h3>
+            <p>Because riders may be getting in a car with someone they don't know, we wanted the app to feel trustworthy, so we built the palette around blue. Blue is commonly associated with calm and dependability, and the icy blue and navy also suggest winter. Green is used to confirm actions like booking a seat.</p>
+          </div>
+          <div class="palette" role="list" aria-label="CU There! colors">
+            <span class="chip" role="listitem"><i style="background:#EDF5FD"></i>Icy Blue <code>#EDF5FD</code></span>
+            <span class="chip" role="listitem"><i style="background:#102B4E"></i>Navy <code>#102B4E</code></span>
+            <span class="chip" role="listitem"><i style="background:#607A95"></i>Gray Blue <code>#607A95</code></span>
+            <span class="chip" role="listitem"><i style="background:#008DCC"></i>Primary <code>#008DCC</code></span>
+            <span class="chip" role="listitem"><i style="background:#16A085"></i>Success <code>#16A085</code></span>
+            <span class="chip" role="listitem"><i style="background:#152EB4"></i>Info <code>#152EB4</code></span>
+          </div>
+        </section>
+
+        <section class="case-section" id="cu-trust">
+          <p class="label">Safety and legal</p>
+          <h2>Safety and legal considerations</h2>
+          <div class="text"><p>Riding with strangers was the biggest concern students raised, so we're building safety into the app from the start. Everyone signs up with a CU email, and drivers must verify their license and confirm their insurance. The app also includes ratings, messaging before booking, trip sharing with a friend, and the ability to report or block users.</p>
+          <p>We also researched whether the app would be legal. Colorado has a law for carpool apps (C.R.S. 43-1-127) that covers trips to ski areas and allows drivers to be reimbursed up to the IRS mileage rate, which is how we calculate the gas price. The law also sets limits that we're building into the app: a maximum of 6 riders, one trip per driver per day, and bookings made at least 2 hours in advance.</p></div>
+        </section>
+
+        <section class="case-section" id="cu-next">
+          <p class="label">What's next</p>
+          <h2>Building the app</h2>
+          <div class="text"><p>We're building the app in spring 2027 as a React web app that can be installed on a phone's home screen, using Firebase for CU-only sign-in and live trip updates. I'm leading the frontend, and Claudia is leading the backend.</p></div>
+          <ol class="timeline">
+            <li><b>Weeks 1–3</b>Core screens, UI components, first round of usability testing</li>
+            <li><b>Weeks 4–6</b>CU sign-in, posting and finding trips, second round of testing</li>
+            <li><b>Weeks 7–10</b>Ride requests, messaging, accessibility, final testing</li>
+            <li><b>Weeks 11–15</b>Documentation and final presentation</li>
+          </ol>
+          <div class="text">
+            <h3>What I've learned so far</h3>
+            <p>My biggest takeaway so far is the value of validating an idea with real users before building it. The survey showed us what students care about most: knowing the price ahead of time, knowing when they'll get back, and trusting who they're riding with. Researching the law early also shaped how we handle the gas price, since drivers can only be reimbursed for gas and can't make a profit.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <a class="next" href="#cmzoo-redesign"><span class="label">Next project</span><strong>Cheyenne Mountain Zoo Redesign →</strong></a>
+  </div>
+</main>
+
+<!-- ======================= CMZOO ======================= -->
+<main data-view="cmzoo-redesign" hidden>
+  <div class="wrap">
+    <header class="case-head">
+      <a class="back" href="#home">← All projects</a>
+      <p class="label label--accent">UX Design 1 · CU Boulder</p>
+      <h1>Cheyenne Mountain Zoo Redesign</h1>
+      <p class="case-head__sub">Redesigning the Cheyenne Mountain Zoo's ticket purchasing process to make it simpler and more intuitive.</p>
+    </header>
+
+    <dl class="meta">
+      <div><dt>My role</dt><dd>Independent UX designer</dd></div>
+      <div><dt>Timeline</dt><dd>14 weeks, spring 2026</dd></div>
+      <div><dt>Methods</dt><dd>Usability testing, affinity mapping, wireframing, prototyping</dd></div>
+      <div><dt>Tools</dt><dd>Paper sketches, Figma</dd></div>
+    </dl>
+
+    <div class="tldr">
+      <div><p class="label">Problem</p><p>Buying tickets on the zoo's website took too many pages, included several buttons that seemed to do the same thing, and relied on a confusing calendar.</p></div>
+      <div><p class="label">What I did</p><p>I tested the original site with students, organized what I found, and redesigned the flow from paper sketches to a clickable Figma prototype.</p></div>
+      <div class="tldr__result"><p class="label label--accent">Result</p><p>Prototype testing found two issues: the cart order and an unclear "Checkout" button. After I fixed both, neither came up again in the final round.</p></div>
+    </div>
+
+    <figure>
+      <img src="assets/img/cmzoo/homepage-before-after.jpg" width="1800" height="835" alt="Two homepages side by side. Left: the redesigned homepage with a giraffe photo, a short mission statement and one orange Get tickets button. Right: the original homepage with a busy hero, several promotions and three separate calls to action.">
+      <figcaption>My redesigned homepage (left) and the original homepage (right).</figcaption>
+    </figure>
+
+    <div class="case-grid">
+      <nav class="toc" aria-label="On this page">
+        <p class="label">On this page</p>
+        <a href="#zoo-problem">Problem</a>
+        <a href="#zoo-research">Research</a>
+        <a href="#zoo-design">Design</a>
+        <a href="#zoo-iteration">Testing</a>
+        <a href="#zoo-outcome">Results</a>
+      </nav>
+
+      <div class="case-body">
+        <section class="case-section" id="zoo-problem">
+          <p class="label">Problem</p>
+          <h2>A confusing purchase process</h2>
+          <div class="text"><p>On the original site, users had to click through several pages before they could start buying tickets, and multiple buttons appeared to do the same thing. Large blocks of text also made it hard to find the right action. Since this was a one-semester project, I focused on the homepage and ticket purchasing process so I could thoroughly test that one flow.</p></div>
+          <figure>
+            <img src="assets/img/cmzoo/original-site.jpg" width="1800" height="768" loading="lazy" alt="Three screenshots of the original site: the homepage, a date and time selector, and a long ticket page with several purchase buttons.">
+            <figcaption>The original site: multiple purchasing options, a confusing date picker, and lengthy ticket pages.</figcaption>
+          </figure>
+        </section>
+
+        <section class="case-section" id="zoo-research">
+          <p class="label">Research</p>
+          <h2>Testing the original site</h2>
+          <div class="text"><p>I conducted usability tests with three students outside my class, asking them to think aloud as they explored the original site while I took notes. I then organized their feedback in an affinity map to identify recurring problems.</p></div>
+          <div class="cards">
+            <div><h3>Too many steps</h3><p>There were too many pages before checkout, and multiple purchase buttons made it unclear which one to use.</p></div>
+            <div><h3>Too much text</h3><p>Important information was buried in long paragraphs.</p></div>
+            <div><h3>Confusing calendar</h3><p>Picking a date and time was harder than it needed to be.</p></div>
+          </div>
+          <figure>
+            <img src="assets/img/cmzoo/affinity-map.jpg" width="1774" height="887" loading="lazy" alt="An affinity map of sticky notes grouped into five themes.">
+            <figcaption>Affinity map themes: confusing ticket flow, missing key information, text overload, disjointed selection controls, and inconsistent design.</figcaption>
+          </figure>
+          <div class="text"><p>These findings led to my guiding question:</p></div>
+          <p class="callout">How might we make the ticket purchasing process feel safe, simple, and fast for zoo visitors?</p>
+        </section>
+
+        <section class="case-section" id="zoo-design">
+          <p class="label">Design</p>
+          <h2>Sketches, wireframes and prototype</h2>
+          <div class="text"><p>Before designing any screens, I created a task flow of every step from the homepage to the confirmation page to determine which screens were necessary. I then sketched each screen on paper and moved into Figma to build grayscale wireframes, which let me focus on layout and consistent button placement before adding color.</p></div>
+          <figure>
+            <img src="assets/img/cmzoo/task-flow.jpg" width="1800" height="395" loading="lazy" alt="A hand-drawn task flow from homepage to confirmation.">
+            <figcaption>My task flow: homepage, date and time, tickets, cart, personal info, payment, confirmation.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/cmzoo/sketches-to-wireframes.jpg" width="1800" height="768" loading="lazy" alt="Hand-drawn wireframe sketches above matching grayscale Figma wireframes.">
+            <figcaption>Paper sketches (top) translated into grayscale mid-fidelity wireframes in Figma (bottom).</figcaption>
+          </figure>
+          <div class="text"><p>For the high-fidelity design, I used orange for important buttons. It stands out clearly, and I associate it with exploration and adventure, which suits a zoo.</p></div>
+          <figure>
+            <img src="assets/img/cmzoo/hifi-screens.jpg" width="1800" height="768" loading="lazy" alt="Six high-fidelity screens: homepage, date and time, ticket type, personal information, order summary and confirmation.">
+            <figcaption>The interactive Figma prototype, before testing revisions.</figcaption>
+          </figure>
+        </section>
+
+        <section class="case-section" id="zoo-iteration">
+          <p class="label">Testing</p>
+          <h2>Revisions based on testing</h2>
+          <div class="text"><p>I tested the prototype with three new participants. Feedback was positive overall, but two issues caused confusion, and my instructor noted that my spacing was inconsistent.</p></div>
+          <div class="changes">
+            <div><span>Issue</span><span>Before</span><span>After</span></div>
+            <div><b>Cart page</b><span class="before">The checkout button appeared above the additional ticket options, so participants reached it before they were finished.</span><span class="after">Moved the additional tickets up and placed checkout at the bottom.</span></div>
+            <div><b>Final button</b><span class="before">It was labeled "Checkout" even though users were already in the checkout process.</span><span class="after">Renamed it "Complete Purchase" and added a lock icon to signal security.</span></div>
+            <div><b>Spacing</b><span class="before">Spacing and alignment varied between screens.</span><span class="after">Refined the grid and made sure buttons clearly looked clickable.</span></div>
+          </div>
+        </section>
+
+        <section class="case-section" id="zoo-outcome">
+          <p class="label">Results</p>
+          <h2>Results and takeaways</h2>
+          <div class="text">
+            <p>Testing my prototype with three participants surfaced two specific issues: the checkout button sat above the extra ticket options, and the final button said "Checkout" during checkout. After I fixed both, neither issue came up in the final round, and participants completed the purchase without the confusion seen earlier. The final deliverable was an interactive Figma prototype of the redesigned homepage and ticket flow.</p>
+            <h3>What I learned</h3>
+            <p>Just because something makes sense to me as the designer doesn't mean it will make sense to someone else. I spent a lot of time on the cart page, but it took someone unfamiliar with the design to point out the problem.</p>
+            <h3>What I'd do next</h3>
+            <ul class="list">
+              <li>Design a mobile version first, rather than adapting the desktop layout</li>
+              <li>Show ticket prices right on the calendar</li>
+              <li>Test with a wider range of people, including visitors of different ages and comfort levels with online purchasing</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <a class="next" href="#cu-there"><span class="label">Next project</span><strong>CU There! →</strong></a>
+  </div>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image" hidden>
+  <div class="lightbox__bar"><p id="lightbox-caption"></p><button class="btn btn--ghost copy" type="button" id="lightbox-close">Close</button></div>
+  <div class="lightbox__scroll" id="lightbox-scroll"><img id="lightbox-img" alt=""><p class="lightbox__hint">Scroll sideways to see the whole image.</p></div>
+</div>
+
+<footer class="footer"><div class="wrap footer__inner"><span>© 2026 David McConnell</span><span class="footer__links"><a href="mailto:damcconnell0@gmail.com">damcconnell0@gmail.com</a><a href="https://www.linkedin.com/in/davidmcconnellctd/" target="_blank" rel="noopener">LinkedIn ↗</a></span></div></footer>
+
+<script>
+(function () {
+  var views = document.querySelectorAll("main[data-view]");
+  var navLinks = document.querySelectorAll(".nav__links a");
+
+  function show() {
+    var h = location.hash.slice(1);
+    var view = (h === "cu-there" || h === "cmzoo-redesign") ? h : "home";
+    var anchors = { about: "about-section", contact: "contact", work: "work-section" };
+    views.forEach(function (v) { v.hidden = v.dataset.view !== view; });
+    navLinks.forEach(function (a) {
+      var on = anchors[h] ? a.dataset.view === h : a.dataset.view === view;
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    if (anchors[h]) {
+      document.getElementById(anchors[h]).scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener("hashchange", show);
+  show();
+
+  // Contents rail: scroll within the case study without changing the view.
+  document.querySelectorAll(".toc a").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var target = document.getElementById(a.getAttribute("href").slice(1));
+      if (target) target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  });
+
+  // Clicking a link to the hash you're already on still scrolls there.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (a && !a.closest(".toc") && a.getAttribute("href") === location.hash) { e.preventDefault(); show(); }
+  });
+
+  // Copy email
+  var copyBtn = document.getElementById("copy-email");
+  copyBtn.addEventListener("click", function () {
+    var text = document.getElementById("email-text");
+    function selectIt() { var r = document.createRange(); r.selectNodeContents(text); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); copyBtn.textContent = "Selected, press Ctrl/Cmd+C"; }
+    try {
+      navigator.clipboard.writeText(text.textContent).then(function () { copyBtn.textContent = "Copied"; setTimeout(function () { copyBtn.textContent = "Copy email"; }, 2000); }, selectIt);
+    } catch (err) { selectIt(); }
+  });
+
+  // Enlargeable case study images
+  var box = document.getElementById("lightbox"), boxImg = document.getElementById("lightbox-img");
+  var boxCap = document.getElementById("lightbox-caption"), closeBtn = document.getElementById("lightbox-close");
+  var lastFocus = null;
+  function openBox(img) {
+    lastFocus = img;
+    boxImg.src = img.src; boxImg.alt = img.alt;
+    var cap = img.closest("figure").querySelector("figcaption");
+    boxCap.textContent = cap ? cap.textContent : "";
+    box.hidden = false; document.body.style.overflow = "hidden";
+    document.getElementById("lightbox-scroll").scrollTo(0, 0);
+    closeBtn.focus();
+  }
+  function closeBox() { box.hidden = true; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
+  document.querySelectorAll('main[data-view="cmzoo-redesign"] figure').forEach(function (fig) {
+    var img = fig.querySelector("img"); if (!img) return;
+    fig.classList.add("zoomable");
+    img.tabIndex = 0; img.setAttribute("role", "button");
+    img.addEventListener("click", function () { openBox(img); });
+    img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openBox(img); } });
+  });
+  closeBtn.addEventListener("click", closeBox);
+  box.addEventListener("click", function (e) { if (e.target === box || e.target.id === "lightbox-scroll") closeBox(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) closeBox(); });
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var link = document.querySelector('.toc a[href="#' + en.target.id + '"]');
+        if (!link) return;
+        link.parentNode.querySelectorAll("a").forEach(function (x) { x.classList.remove("is-active"); });
+        link.classList.add("is-active");
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    document.querySelectorAll(".case-section[id]").forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
