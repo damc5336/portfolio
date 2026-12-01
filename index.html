@@ -125,6 +125,8 @@ p { margin: 0; }
 .card:hover .card__cta { text-decoration: underline; text-underline-offset: 4px; }
 
 .about { display: grid; gap: 40px; margin-bottom: 120px; }
+.home-about { margin-bottom: 120px; }
+.home-about .next { margin-top: 0; }
 .about__text { display: grid; gap: 18px; max-width: var(--text); }
 .about__text h2 { font-size: clamp(30px, 3.6vw, 40px); }
 .about__text p { color: var(--muted); }
@@ -390,11 +392,22 @@ figure.zoomable figcaption::after { content: " · Click image to enlarge"; color
     </div>
   </section>
 
-  <section class="wrap" id="about-section" aria-labelledby="about-title">
-    <div class="section-title"><h2 class="label">About</h2></div>
+  <section class="wrap home-about" aria-labelledby="home-about-title">
+    <div class="section-title"><h2 class="label" id="home-about-title">About</h2></div>
+    <a class="next" href="#about"><span class="label">Get to know me</span><strong>About me →</strong></a>
+  </section>
+</main>
+
+<!-- ======================= ABOUT ======================= -->
+<main data-view="about" hidden>
+  <div class="wrap">
+    <header class="case-head">
+      <a class="back" href="#home">← Home</a>
+      <p class="label label--accent">About me</p>
+      <h1>Hi, I'm David.</h1>
+    </header>
     <div class="about">
       <div class="about__text">
-        <h2 id="about-title">Hi, I'm David.</h2>
         <p><strong>I'm a Creative Technology &amp; Design student at CU Boulder, graduating in May 2027.</strong> I was drawn to UX because I enjoy turning ideas into things people can use. My favorite part of the process is watching people interact with a design and figuring out how to make it easier.</p>
         <p>Outside of school, I've been snowboarding for five years, which is where the idea for CU There! came from. I also founded <strong>Oraclo</strong>, an AI-powered fashion platform that secured $30,000 in funding. That experience taught me a lot about understanding what users need.</p>
         <p>After graduation, I'm looking for a full-time role in product design, UX design or UX research.</p>
@@ -418,7 +431,7 @@ figure.zoomable figcaption::after { content: " · Click image to enlarge"; color
         <div><dt>Tools</dt><dd>Figma, VS Code, Firebase</dd></div>
       </dl>
     </div>
-  </section>
+  </div>
 </main>
 
 <!-- ======================= CU THERE! ======================= -->
@@ -674,11 +687,12 @@ figure.zoomable figcaption::after { content: " · Click image to enlarge"; color
 
   function show() {
     var h = location.hash.slice(1);
-    var view = (h === "cu-there" || h === "cmzoo-redesign") ? h : "home";
-    var anchors = { about: "about-section", contact: "contact", work: "work-section" };
+    var pages = { "cu-there": "cu-there", "cmzoo-redesign": "cmzoo-redesign", about: "about", contact: "about" };
+    var view = pages[h] || "home";
+    var anchors = { contact: "contact", work: "work-section" };
     views.forEach(function (v) { v.hidden = v.dataset.view !== view; });
     navLinks.forEach(function (a) {
-      var on = anchors[h] ? a.dataset.view === h : a.dataset.view === view;
+      var on = h === "contact" ? a.dataset.view === "contact" : a.dataset.view === view;
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     if (anchors[h]) {
