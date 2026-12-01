@@ -126,6 +126,11 @@ p { margin: 0; }
 
 .about { display: grid; gap: 40px; margin-bottom: 120px; }
 .home-about { margin-bottom: 120px; }
+.wires { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; align-items: start; }
+.wires > div { display: grid; gap: 8px; }
+.wires img { border-radius: 6px; border: 0; background: #fff; }
+.wires span { font-size: 13px; color: var(--muted); text-align: center; }
+@media (max-width: 799px) { .wires { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; gap: 12px; } }
 .home-about .next { margin-top: 0; }
 .about__text { display: grid; gap: 18px; max-width: var(--text); }
 .about__text h2 { font-size: clamp(30px, 3.6vw, 40px); }
@@ -511,6 +516,19 @@ figure.zoomable figcaption::after { content: " · Click image to enlarge"; color
             <div><h3>Show the price before you request</h3><p>The app calculates the gas price per seat automatically, so riders know the cost up front and drivers can't overcharge.</p></div>
             <div><h3>Filter by return time</h3><p>Knowing when they'll get back matters to riders, so they can search by it, and drivers set it when they post a trip.</p></div>
           </div>
+          <figure>
+            <div class="wires">
+              <div><img src="assets/img/cu-there/lofi/01-welcome.png" width="356" height="600" loading="lazy" alt="Welcome screen with a logo placeholder, a Sign Up with CU Email button and a Log In button."><span>1. Welcome</span></div>
+              <div><img src="assets/img/cu-there/lofi/02-sign-up.png" width="356" height="600" loading="lazy" alt="Sign Up screen with name, CU email and password fields and a CU verification notice."><span>2. Sign up</span></div>
+              <div><img src="assets/img/cu-there/lofi/03-legal.png" width="356" height="600" loading="lazy" alt="Legal Disclosure screen with Colorado's required carpooling notice, two checkboxes and an I Agree button."><span>3. Legal disclosure</span></div>
+              <div><img src="assets/img/cu-there/lofi/04-find-a-ride.png" width="363" height="607" loading="lazy" alt="Find a Ride screen with origin, mountain, date and return time, resort chips and an upcoming trip card."><span>4. Find a ride</span></div>
+              <div><img src="assets/img/cu-there/lofi/05-results.png" width="363" height="622" loading="lazy" alt="Search results for Boulder to Winter Park with filters for earliest, latest return and women only, and three trip cards with prices."><span>5. Results</span></div>
+              <div><img src="assets/img/cu-there/lofi/06-trip-detail.png" width="363" height="644" loading="lazy" alt="Trip Details screen with the route, driver, an auto-calculated gas price, and Request to Join and Message Driver buttons."><span>6. Trip detail</span></div>
+              <div><img src="assets/img/cu-there/lofi/07-post-a-trip.png" width="363" height="716" loading="lazy" alt="Post a Trip form with resort, date, times, pickup, seats, gear space, a traction law check and a locked gas price."><span>7. Post a trip</span></div>
+              <div><img src="assets/img/cu-there/lofi/08-driver-profile.png" width="363" height="763" loading="lazy" alt="Driver Profile screen with trips, rating and response rate, vehicle info, winter driving ratings and reviews."><span>8. Driver profile</span></div>
+            </div>
+            <figcaption>All 8 lo-fi wireframes, from signing up with a CU email to posting a trip.</figcaption>
+          </figure>
           <div class="text">
             <h3>Colors</h3>
             <p>Because riders may be getting in a car with someone they don't know, we wanted the app to feel trustworthy, so we built the palette around blue. Blue is commonly associated with calm and dependability, and the icy blue and navy also suggest winter. Green is used to confirm actions like booking a seat.</p>
