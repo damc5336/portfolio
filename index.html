@@ -118,16 +118,13 @@ mark { background: var(--accent); color: #fff; padding: 0 .12em; }
 .home-intro { padding-block: 40px 8px; }
 .hero { padding-block: 24px 48px; display: grid; gap: 28px; }
 .hero .frame { padding-top: 40px; }
-.hero__phones { display: flex; justify-content: center; gap: 4%; padding: 8px 6% 0; }
+.hero__phones { display: flex; justify-content: center; gap: 4%; padding: 8px 6% 14px; }
 .hero__phones img { width: 26%; border: 1px solid var(--fg); background: #fff; }
 .hero__phones img:nth-child(1) { transform: rotate(-4deg) translateY(10px); }
 .hero__phones img:nth-child(3) { transform: rotate(4deg) translateY(10px); }
-.hero__hint { text-align: center; margin-top: 18px; font: 400 10px var(--pixel); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .hero__lede { font: 400 clamp(21px, 2.6vw, 26px)/1.25 var(--pixel); letter-spacing: -.03em; max-width: 30ch; }
 .hero__lede + .hero__lede { color: var(--ink-2); font-size: clamp(17px, 2vw, 20px); max-width: 40ch; }
-.pill { justify-self: start; display: inline-flex; align-items: center; gap: 8px; font: 400 12px var(--pixel); color: var(--accent); background: var(--accent-soft); padding: 6px 12px; }
-.pill::before { content: ""; width: 7px; height: 7px; background: var(--accent); }
-.hero__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding-top: 18px; position: relative; border-top: 1px solid var(--line); }
+.hero__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; margin: 0; padding-top: 18px; position: relative; border-top: 1px solid var(--line); }
 .hero__facts::before { content: ""; position: absolute; top: -1px; left: 0; width: 40px; height: 1px; background: var(--fg); }
 .hero__facts dt { font: 400 10px var(--pixel); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
 .hero__facts dd { margin: 0; font: 400 13px/1.4 var(--pixel); }
@@ -400,15 +397,14 @@ figure.zoomable figcaption::after { content: " · Click image to enlarge"; color
         <img src="assets/img/cu-there/wireframe-trip-detail.png" alt="">
         <img src="assets/img/cu-there/wireframe-post-a-trip.png" alt="">
       </div>
-      <p class="hero__hint">◇ UX &amp; product design · CU Boulder</p>
     </div>
     <h1 class="hero__lede">I design simple, tested user flows, and I can build them in React.</h1>
     <p class="hero__lede">Studying Creative Technology &amp; Design at CU Boulder. Most of my projects start by talking with the people who will use what I'm designing.</p>
-    <p class="pill">Graduating May 2027 · Open to full-time roles</p>
     <dl class="hero__facts">
       <div><dt>Studying</dt><dd>Creative Technology &amp; Design</dd></div>
       <div><dt>Graduating</dt><dd>May 2027</dd></div>
       <div><dt>Works across</dt><dd>Research, design, frontend</dd></div>
+      <div><dt>Looking for</dt><dd>Full-time roles in product design, UX design or UX research</dd></div>
     </dl>
     <div class="cta-row">
       <a class="btn btn--primary" href="#contact">Get in touch →</a>
