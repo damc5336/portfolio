@@ -118,10 +118,8 @@ mark { background: var(--accent); color: #fff; padding: 0 .12em; }
 .home-intro { padding-block: 40px 8px; }
 .hero { padding-block: 24px 48px; display: grid; gap: 28px; }
 .hero .frame { padding-top: 40px; }
-.hero__phones { display: flex; justify-content: center; gap: 4%; padding: 8px 6% 14px; }
-.hero__phones img { width: 26%; border: 1px solid var(--fg); background: #fff; }
-.hero__phones img:nth-child(1) { transform: rotate(-4deg) translateY(10px); }
-.hero__phones img:nth-child(3) { transform: rotate(4deg) translateY(10px); }
+.hero .hero__fig { padding: 40px 0 0; background: none; }
+.ridge { display: block; width: 100%; aspect-ratio: 16 / 7; touch-action: pan-y; }
 .hero__lede { font: 400 clamp(21px, 2.6vw, 26px)/1.25 var(--pixel); letter-spacing: -.03em; max-width: 30ch; }
 .hero__lede + .hero__lede { color: var(--ink-2); font-size: clamp(17px, 2vw, 20px); max-width: 40ch; }
 .hero__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; margin: 0; padding-top: 18px; position: relative; border-top: 1px solid var(--line); }
@@ -389,14 +387,10 @@ figure.zoomable figcaption::after { content: " · Click image to enlarge"; color
   </div>
 
   <header class="wrap hero">
-    <div class="frame">
+    <div class="frame hero__fig">
       <span class="frame__corners" aria-hidden="true"></span>
-      <p class="frame__label">■ Fig. 01<br>CU There! wireframes</p>
-      <div class="hero__phones" aria-hidden="true">
-        <img src="assets/img/cu-there/wireframe-find-a-ride.png" alt="">
-        <img src="assets/img/cu-there/wireframe-trip-detail.png" alt="">
-        <img src="assets/img/cu-there/wireframe-post-a-trip.png" alt="">
-      </div>
+      <p class="frame__label">■ Fig. 01<br>Boulder, CO</p>
+      <canvas class="ridge" id="ridge" aria-hidden="true"></canvas>
     </div>
     <h1 class="hero__lede">I design simple user flows, test them with real people, and enjoy helping build them.</h1>
     <p class="hero__lede">Studying Creative Technology &amp; Design at CU Boulder. Most of my projects start by talking with the people who will use what I'm designing.</p>
@@ -791,6 +785,61 @@ figure.zoomable figcaption::after { content: " · Click image to enlarge"; color
       window.scrollTo(0, 0);
     }
   }
+
+  // Fig. 01: a dot drawing of the Flatirons and the Front Range. Dots below
+  // the ridgeline are indigo (with diagonal "slab" banding); the pointer
+  // pushes nearby dots aside. Static when reduced motion is requested.
+  (function () {
+    var cv = document.getElementById("ridge"); if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext("2d");
+    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var ridge = [[0,.70],[.06,.62],[.11,.66],[.17,.50],[.21,.40],[.245,.46],[.27,.30],[.30,.38],[.33,.24],[.365,.34],[.39,.18],[.43,.32],[.47,.26],[.52,.40],[.58,.34],[.64,.46],[.70,.38],[.76,.50],[.82,.44],[.88,.56],[.94,.52],[1,.60]];
+    function ridgeY(x) {
+      for (var i = 1; i < ridge.length; i++) {
+        if (x <= ridge[i][0]) { var a = ridge[i-1], b = ridge[i], t = (x - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * t; }
+      }
+      return ridge[ridge.length - 1][1];
+    }
+    var W = 0, H = 0, dots = [], px = -999, py = -999, tx = -999, ty = -999, raf = 0;
+    function build() {
+      var r = cv.getBoundingClientRect(); W = r.width; H = r.height; if (!W || !H) return;
+      var dpr = Math.min(devicePixelRatio || 1, 2);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var gap = W < 500 ? 7 : 9; dots = [];
+      for (var y = gap / 2; y < H; y += gap) for (var x = gap / 2; x < W; x += gap) {
+        var nx = x / W, ny = y / H, top = ridgeY(nx), inside = ny >= top;
+        var depth = inside ? Math.min(1, (ny - top) / (1 - top + .001)) : 0;
+        var slab = inside && nx > .15 && nx < .5 ? (Math.sin((nx * 3.2 + ny * 1.1) * 18) > .2 ? 1 : 0) : 0;
+        var edge = inside && ny - top < 1.4 * gap / H;
+        var snow = inside && !edge && ny - top < .07 && top < .36;
+        dots.push({ x: x, y: y, inside: inside,
+          r: inside ? (edge ? 1.6 : snow ? .8 : 1.2 + depth * .8 + slab * .9) : .55,
+          a: inside ? (edge ? 1 : snow ? .3 : .55 + depth * .45 - (slab ? 0 : .12)) : .1 });
+      }
+      draw();
+    }
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i], dx = d.x - px, dy = d.y - py, dist = Math.sqrt(dx * dx + dy * dy), x = d.x, y = d.y, r = d.r;
+        if (!still && dist < 70) { var f = (1 - dist / 70); x += dx / (dist || 1) * f * 14; y += dy / (dist || 1) * f * 14; r += f * 1.2; }
+        ctx.globalAlpha = d.a;
+        ctx.fillStyle = d.inside ? "#4149D4" : "#121212";
+        ctx.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+      ctx.globalAlpha = 1;
+    }
+    function loop() {
+      px += (tx - px) * .2; py += (ty - py) * .2; draw();
+      raf = (Math.abs(tx - px) > .5 || Math.abs(ty - py) > .5) ? requestAnimationFrame(loop) : 0;
+    }
+    function move(e) { var r = cv.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; if (px < -500) { px = tx; py = ty; } if (!raf) raf = requestAnimationFrame(loop); }
+    function leave() { tx = -999; ty = -999; if (!raf) raf = requestAnimationFrame(loop); }
+    if (!still) { cv.addEventListener("pointermove", move); cv.addEventListener("pointerleave", leave); cv.addEventListener("pointerup", function (e) { if (e.pointerType !== "mouse") leave(); }); }
+    var t; addEventListener("resize", function () { clearTimeout(t); t = setTimeout(build, 120); });
+    addEventListener("hashchange", function () { setTimeout(build, 0); });
+    build();
+  })();
 
   // Mobile menu
   var menuBtn = document.getElementById("menu-btn"), nav = document.getElementById("nav");
