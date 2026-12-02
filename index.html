@@ -161,7 +161,6 @@ mark { background: var(--accent); color: #fff; padding: 0 .12em; }
 .card:hover .card__caption b { color: var(--accent); }
 
 .quote { position: relative; display: grid; gap: 18px; padding: 28px; border: 1px solid var(--line); text-decoration: none; margin-bottom: 72px; }
-.quote::before { content: "✦"; font-size: 26px; line-height: 1; color: #B7BBF2; }
 .quote p { font: 400 clamp(16px, 1.9vw, 19px)/1.5 var(--pixel); letter-spacing: -.02em; color: var(--ink-2); }
 .quote span { font: 400 13px var(--pixel); }
 .quote span i { font-style: normal; color: var(--accent); }
@@ -220,7 +219,6 @@ figcaption::before { content: "FIG. " counter(fig, decimal-leading-zero) "  "; f
 .cards > div { padding: 20px; display: grid; gap: 8px; align-content: start; border-left: 1px solid var(--line); }
 .cards > div:first-child { border-left: 0; }
 .cards h3 { font-size: 15px; }
-.cards h3::before { content: "✦ "; color: var(--accent); }
 .cards p { font-size: 14px; line-height: 1.5; color: var(--muted) !important; }
 
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); }
@@ -249,7 +247,7 @@ figcaption::before { content: "FIG. " counter(fig, decimal-leading-zero) "  "; f
 
 ul.list { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 10px; color: var(--ink-2); }
 ul.list li { padding-left: 22px; position: relative; }
-ul.list li::before { content: "✦"; position: absolute; left: 0; color: var(--accent); font-size: 13px; }
+ul.list li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; background: var(--accent); }
 
 .timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .timeline li { padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); line-height: 1.45; display: grid; gap: 6px; align-content: start; }
@@ -269,7 +267,6 @@ ul.list li::before { content: "✦"; position: absolute; left: 0; color: var(--a
 
 .contact { margin-top: 12px; padding: 24px; border: 1px solid var(--line); display: grid; gap: 14px; background: radial-gradient(rgba(65,73,212,.14) 1px, transparent 1.2px) 0 0 / 10px 10px; }
 .contact h3 { font-size: 20px; letter-spacing: -.03em; }
-.contact h3::before { content: "✦ "; color: var(--accent); }
 .contact > p { color: var(--muted) !important; font-size: 15px; }
 .contact__email { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .contact__email code { font: 400 16px var(--pixel); color: var(--fg); user-select: all; overflow-wrap: anywhere; }
@@ -370,7 +367,7 @@ figure.zoomable figcaption::after { content: " · Click image to enlarge"; color
     </nav>
     <div class="topbar__right">
       <p class="clock" aria-label="Local time in Boulder"><b>Boulder</b> <span id="clock"></span></p>
-      <a class="btn btn--primary" href="#contact">Let's talk →</a>
+      <a class="btn btn--primary" href="#contact">Get in touch →</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
     </div>
   </div>
@@ -378,7 +375,7 @@ figure.zoomable figcaption::after { content: " · Click image to enlarge"; color
 
 <div class="shell">
   <aside class="rail rail--left" aria-label="Introduction">
-    <p class="intro-title">Welcome to David McConnell's <mark>Design</mark> <mark>Portfolio</mark> <span class="spark">✦</span></p>
+    <p class="intro-title">David McConnell</p>
     <ul class="rail__links">
       <li><a href="https://www.linkedin.com/in/davidmcconnellctd/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
       <li><a href="mailto:damcconnell0@gmail.com">Email ↗</a></li>
@@ -391,7 +388,7 @@ figure.zoomable figcaption::after { content: " · Click image to enlarge"; color
 <!-- ======================= HOME ======================= -->
 <main data-view="home">
   <div class="wrap home-intro">
-    <p class="intro-title">Welcome to David McConnell's <mark>Design</mark> <mark>Portfolio</mark> <span class="spark">✦</span></p>
+    <p class="intro-title">David McConnell</p>
   </div>
 
   <header class="wrap hero">
@@ -406,7 +403,7 @@ figure.zoomable figcaption::after { content: " · Click image to enlarge"; color
       <p class="hero__hint">◇ UX &amp; product design · CU Boulder</p>
     </div>
     <h1 class="hero__lede">I design simple, tested user flows, and I can build them in React.</h1>
-    <p class="hero__lede">Studying Creative Technology &amp; Design at CU Boulder ✳ Most of my projects start by talking with the people who will use what I'm designing.</p>
+    <p class="hero__lede">Studying Creative Technology &amp; Design at CU Boulder. Most of my projects start by talking with the people who will use what I'm designing.</p>
     <p class="pill">Graduating May 2027 · Open to full-time roles</p>
     <dl class="hero__facts">
       <div><dt>Studying</dt><dd>Creative Technology &amp; Design</dd></div>
