@@ -192,6 +192,8 @@ figcaption::before { content: "FIG. " counter(fig, decimal-leading-zero) "  "; f
 .phones span, .wires span { font: 400 11px var(--pixel); color: var(--muted); text-align: center; }
 .phones::after { content: "FIG. " counter(fig, decimal-leading-zero) " / KEY SCREENS"; position: absolute; top: 10px; left: 14px; font: 400 10px var(--pixel); letter-spacing: .08em; color: var(--accent); }
 
+.visual-note { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+
 .case-grid { display: grid; gap: 8px; margin-top: 24px; }
 .toc { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; padding-block: 12px; border-block: 1px solid var(--line); counter-reset: toc; }
 .toc .label { margin-right: 4px; }
@@ -302,6 +304,7 @@ figure.zoomable figcaption::after { content: " · Click image to enlarge"; color
 }
 
 /* ---------- Tablet & phone ---------- */
+@media (max-width: 960px) { .clock { display: none; } }
 @media (max-width: 860px) {
   .topbar__inner { grid-template-columns: auto 1fr auto; }
   .clock { display: none; }
@@ -354,10 +357,11 @@ figure.zoomable figcaption::after { content: " · Click image to enlarge"; color
     <a class="logo" href="#home" aria-label="David McConnell, home"><img src="assets/img/logo.png" alt=""><span>David McConnell</span></a>
     <nav class="nav" id="nav" aria-label="Main">
       <ul class="nav__links">
-        <li><a href="#cu-there" data-view="cu-there"><i>01</i>CU There!</a></li>
-        <li><a href="#cmzoo-redesign" data-view="cmzoo-redesign"><i>02</i>Zoo Redesign</a></li>
-        <li><a href="#about" data-view="about"><i>03</i>About</a></li>
-        <li><a href="#contact" data-view="contact"><i>04</i>Contact</a></li>
+        <li><a href="#oraclo" data-view="oraclo"><i>01</i>Oraclo</a></li>
+        <li><a href="#cu-there" data-view="cu-there"><i>02</i>CU There!</a></li>
+        <li><a href="#cmzoo-redesign" data-view="cmzoo-redesign"><i>03</i>Zoo Redesign</a></li>
+        <li><a href="#about" data-view="about"><i>04</i>About</a></li>
+        <li><a href="#contact" data-view="contact"><i>05</i>Contact</a></li>
       </ul>
     </nav>
     <div class="topbar__right">
@@ -407,8 +411,26 @@ figure.zoomable figcaption::after { content: " · Click image to enlarge"; color
   </header>
 
   <section class="wrap" id="work-section" aria-labelledby="work-title">
-    <div class="section-title"><h2 id="work-title">Selected work</h2><span>(02)</span></div>
+    <div class="section-title"><h2 id="work-title">Selected work</h2><span>(03)</span></div>
     <div class="work">
+      <a class="card" href="#oraclo">
+        <div class="card__panel card__panel--dark">
+          <div class="card__text">
+            <p class="card__eyebrow">Startup · Beta · Research and product design (2 co-founders)</p>
+            <h3 class="card__head">An AI-powered fashion marketplace designed to help people find clothes that work for them and rent out ones they rarely wear.</h3>
+            <div class="card__stats">
+              <div><b>100+</b><span>People surveyed or interviewed</span></div>
+              <div><b>$30K</b><span>Pre-seed funding</span></div>
+            </div>
+          </div>
+          <div class="card__shot card__shot--phones" aria-hidden="true">
+            <img src="assets/img/oraclo/updated-2026-assistant-start.jpg" alt="">
+            <img src="assets/img/oraclo/updated-2026-assistant-result.jpg" alt="">
+          </div>
+        </div>
+        <p class="card__caption"><span><b>Oraclo</b></span><span>View project →</span></p>
+      </a>
+
       <a class="card" href="#cu-there">
         <div class="card__panel">
           <div class="card__text">
@@ -466,7 +488,7 @@ figure.zoomable figcaption::after { content: " · Click image to enlarge"; color
     <div class="about">
       <div class="about__text">
         <p><strong>I'm a Creative Technology &amp; Design student at CU Boulder, graduating in May 2027.</strong> I was drawn to UX because I enjoy turning ideas into things people can use. My favorite part of the process is watching people interact with a design and figuring out how to make it easier.</p>
-        <p>Outside of school, I've been snowboarding for five years, which is where the idea for CU There! came from. I also founded <strong>Oraclo</strong>, an AI-powered fashion platform that secured $30,000 in funding. That experience taught me a lot about understanding what users need.</p>
+        <p>Outside of school, I've been snowboarding for five years, which is where the idea for CU There! came from. I also co-founded <strong>Oraclo</strong>, an AI-powered fashion platform that secured $30,000 in funding. That experience taught me a lot about understanding what users need.</p>
         <p>After graduation, I'm looking for a full-time role in product design, UX design or UX research.</p>
         <div class="contact" id="contact">
           <h3>Get in touch</h3>
@@ -488,6 +510,134 @@ figure.zoomable figcaption::after { content: " · Click image to enlarge"; color
         <div><dt>Tools</dt><dd>Figma, VS Code, Firebase</dd></div>
       </dl>
     </div>
+  </div>
+</main>
+
+<!-- ======================= ORACLO ======================= -->
+<main data-view="oraclo" hidden>
+  <div class="wrap">
+    <header class="case-head">
+      <a class="back" href="#home">← All projects</a>
+      <p class="label label--accent">Startup · AI-powered product</p>
+      <h1>Oraclo</h1>
+      <p class="case-head__sub">An AI-powered fashion marketplace designed to help people find clothes that work for them and rent out ones they rarely wear.</p>
+    </header>
+
+    <dl class="meta">
+      <div><dt>My role</dt><dd>Co-Founder &amp; Product Lead</dd></div>
+      <div><dt>Team</dt><dd>Me and my co-founder, Pierce Le (engineering)</dd></div>
+      <div><dt>Timeline</dt><dd>August 2023 to December 2025</dd></div>
+      <div><dt>Methods and tools</dt><dd>Surveys, interviews, prototyping, usability testing, Figma, Figma Make</dd></div>
+    </dl>
+
+    <div class="tldr">
+      <div><p class="label">Problem</p><p>People want to discover new clothes and styles, but it's hard to search for something you don't know exists. Meanwhile, clothes they already own sit unworn.</p></div>
+      <div><p class="label">What I did</p><p>I led the research and designed much of the UX, components and brand. Pierce did the coding and supported the front end.</p></div>
+      <div class="tldr__result"><p class="label label--accent">Result</p><p>We released a beta with three working features, tested with about 30 people, and secured $30,000 in pre-seed funding.</p></div>
+    </div>
+
+    <figure class="phones">
+      <div><img src="assets/img/oraclo/updated-2026-assistant-start.jpg" width="724" height="1574" alt="Stylist start screen asking What can I help you find today, with a text field and five example questions."><span>Ask the assistant</span></div>
+      <div><img src="assets/img/oraclo/updated-2026-assistant-result.jpg" width="724" height="1574" alt="A suggested maroon halter mermaid dress with a short explanation."><span>Get a suggestion</span></div>
+      <div><img src="assets/img/oraclo/updated-2026-color-palette.jpg" width="724" height="1574" alt="A palette of warm, deep colors with a note about what the photo showed."><span>See your colors</span></div>
+    </figure>
+    <p class="visual-note">Visuals updated in 2026, after the beta.</p>
+
+    <div class="case-grid">
+      <nav class="toc" aria-label="On this page">
+        <p class="label">On this page</p>
+        <a href="#oraclo-problem">Problem</a>
+        <a href="#oraclo-research">Research</a>
+        <a href="#oraclo-assistant">AI style assistant</a>
+        <a href="#oraclo-color">Color matching</a>
+        <a href="#oraclo-testing">Testing</a>
+        <a href="#oraclo-results">Results</a>
+      </nav>
+
+      <div class="case-body">
+        <section class="case-section" id="oraclo-problem">
+          <p class="label">Problem</p>
+          <h2>New styles are hard to find, and old clothes go unworn</h2>
+          <div class="text"><p>On sites like Pinterest, you can search for things you already know exist and see recommendations based on what you already wear. We didn't see a good way to find out what would work for you personally, or to learn about fashion itself.</p>
+          <p>We also found that clothes often sit in people's closets collecting dust, because they don't want to get rid of something they might need later. Our idea was to let people rent those clothes to each other, so owners could make money from them and still keep them. We intended to add insurance and work out the rental logistics as part of that plan.</p></div>
+        </section>
+
+        <section class="case-section" id="oraclo-research">
+          <p class="label">Research</p>
+          <h2>Talking with people on campus</h2>
+          <div class="text"><p>I led our research with more than 100 prospective users through surveys and interviews. Most were people we approached on campus, and a small group were family and friends. I used what we heard to write product requirements and decide which features to prioritize.</p></div>
+        </section>
+
+        <section class="case-section" id="oraclo-assistant">
+          <p class="label">AI style assistant</p>
+          <h2>Letting people lead the conversation</h2>
+          <div class="text"><p>We wanted the person to lead the conversation, the way they do with tools like ChatGPT, Claude and Gemini. The assistant opened with something general, like "What can I help you with today?", and waited for them to describe what they needed. We felt this would give people more freedom in what they asked for and make the answers more accurate.</p>
+          <p>From there, the assistant asked follow-up questions to narrow down the options. Here is how it worked for one of our testers:</p></div>
+          <div class="cards">
+            <div><h3>1. The prompt</h3><p>They wrote that they had a Christmas party for their partner's work, had never been to a professional event and weren't sure what to wear.</p></div>
+            <div><h3>2. The questions</h3><p>The assistant asked how they felt about certain items, narrowing toward something they liked that was also presentable.</p></div>
+            <div><h3>3. The suggestion</h3><p>It suggested a maroon mermaid dress with a halter neck.</p></div>
+          </div>          <figure>
+            <div class="wires">
+              <div><img src="assets/img/oraclo/updated-2026-assistant-prompt.jpg" width="724" height="1707" loading="lazy" alt="A chat about a work Christmas party, where the assistant explains semi-formal dress and asks about the venue."><span>1. Describe the event</span></div>
+              <div><img src="assets/img/oraclo/updated-2026-assistant-style.jpg" width="724" height="1574" loading="lazy" alt="The assistant asks which of four looks feels most like the person."><span>2. Pick a feeling</span></div>
+              <div><img src="assets/img/oraclo/updated-2026-assistant-avoid.jpg" width="724" height="1574" loading="lazy" alt="The assistant asks what the person would rather not wear and how much they want to spend."><span>3. Rule things out</span></div>
+              <div><img src="assets/img/oraclo/updated-2026-assistant-result.jpg" width="724" height="1574" loading="lazy" alt="A suggested maroon halter mermaid dress with a short explanation."><span>4. See a suggestion</span></div>
+            </div>
+            <figcaption>A sample conversation based on the example above.</figcaption>
+          </figure>
+          <div class="text">
+            <h3>Making it less robotic</h3>
+            <p>The first version felt too robotic and structured, and it couldn't pick up on modern cues. We changed the assistant so it researched current fashion trends.</p>
+          </div>
+        </section>
+
+        <section class="case-section" id="oraclo-color">
+          <p class="label">Color matching</p>
+          <h2>Recommendations based on your coloring</h2>
+          <div class="text"><p>Image recognition read a person's eye, hair and skin color from a photo. Color matching combined those with some of their own preferences to shape what Oraclo recommended. Pierce worked on the color matching logic, along with the sign-up, login and payment screens, while I focused on the UX, components, brand and interactions.</p></div>          <figure>
+            <div class="wires">
+              <div><img src="assets/img/oraclo/updated-2026-color-photo.jpg" width="724" height="1574" loading="lazy" alt="A camera screen with an oval to line up a face and tips about lighting."><span>1. Take a photo</span></div>
+              <div><img src="assets/img/oraclo/updated-2026-color-reading.jpg" width="724" height="1574" loading="lazy" alt="An analysis screen with labels for hair, eye and skin color."><span>2. Read the colors</span></div>
+              <div><img src="assets/img/oraclo/updated-2026-color-palette.jpg" width="724" height="1574" loading="lazy" alt="A palette of warm, deep colors with a note about what the photo showed."><span>3. See a palette</span></div>
+              <div><img src="assets/img/oraclo/updated-2026-color-wear.jpg" width="724" height="1574" loading="lazy" alt="A palette page suggesting where to wear each color, with matching clothes."><span>4. Use it to shop</span></div>
+            </div>
+          </figure>
+        </section>
+
+        <section class="case-section" id="oraclo-testing">
+          <p class="label">Testing</p>
+          <h2>Cutting back to what mattered</h2>
+          <div class="text"><p>About 30 people tried our prototype and beta, including classmates, other people on campus and a few friends. The feedback we heard most was that there were too many features and that things took too many clicks.</p></div>
+          <div class="changes">
+            <div><span>Issue</span><span>Before</span><span>After</span></div>
+            <div><b>Too many features</b><span class="before">Extra features made the product cluttered, including messaging, a social feed, games and Style Scan, which found products similar to an uploaded picture.</span><span class="after">Dropped all four and narrowed the MVP to the most important features, which made it easier to read and more efficient.</span></div>
+            <div><b>Robotic assistant</b><span class="before">Replies were too structured and missed modern cues.</span><span class="after">Had the assistant research current fashion trends.</span></div>
+          </div>
+          <div class="text">
+            <h3>Using AI in the design process</h3>
+            <p>For the beta, I designed the interactive prototypes in Figma and used Figma Make to help with buttons and other interactive components. We did the rest of that design work ourselves.</p>
+          </div>
+        </section>
+
+        <section class="case-section" id="oraclo-results">
+          <p class="label">Results</p>
+          <h2>A working beta and $30,000 in funding</h2>
+          <div class="text">
+            <p>We released a beta with three core features: the AI style assistant, color matching and image recognition. Renting was only partly built: the screens were in the beta, but we hadn't connected payments yet, so transactions were handled outside the app.</p>
+            <p>The Figma prototypes also helped us secure $30,000 in pre-seed funding. We paused Oraclo in December 2025 because we got busy with school.</p>
+            <h3>What I'd do next</h3>
+            <ul class="list">
+              <li>Keep working through the feedback we received</li>
+              <li>Include more styles, then slowly branch out</li>
+              <li>Keep the product intuitive as it grows</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <a class="next" href="#cu-there"><span class="label">Next project</span><strong>CU There! →</strong></a>
   </div>
 </main>
 
@@ -739,7 +889,7 @@ figure.zoomable figcaption::after { content: " · Click image to enlarge"; color
       </div>
     </div>
 
-    <a class="next" href="#cu-there"><span class="label">Next project</span><strong>CU There! →</strong></a>
+    <a class="next" href="#oraclo"><span class="label">Next project</span><strong>Oraclo →</strong></a>
   </div>
 </main>
 
@@ -771,7 +921,7 @@ figure.zoomable figcaption::after { content: " · Click image to enlarge"; color
 
   function show() {
     var h = location.hash.slice(1);
-    var pages = { "cu-there": "cu-there", "cmzoo-redesign": "cmzoo-redesign", about: "about", contact: "about" };
+    var pages = { oraclo: "oraclo", "cu-there": "cu-there", "cmzoo-redesign": "cmzoo-redesign", about: "about", contact: "about" };
     var view = pages[h] || "home";
     var anchors = { contact: "contact", work: "work-section" };
     views.forEach(function (v) { v.hidden = v.dataset.view !== view; });
